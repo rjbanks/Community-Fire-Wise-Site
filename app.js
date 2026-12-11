@@ -1,8 +1,9 @@
 
-/* Public settings. Add only a public HTTPS form endpoint and a public calendar ID. */
+/* Add public URLs and calendar IDs here. */
 const COMMUNITY_CONFIG = {
-  contactEndpoint: "",
-  googleCalendarId: ""
+  mailingListEndpoint: "",
+  googleCalendarId: "",
+  sharedDriveUrl: ""
 };
 
 const main = document.querySelector('main');
@@ -92,6 +93,14 @@ document.querySelector('.skip').addEventListener('click', event => {
 window.addEventListener('hashchange', () => route(true));
 route(false);
 
+const sharedDriveUrl = COMMUNITY_CONFIG.sharedDriveUrl.trim();
+if (/^https:\/\/drive\.google\.com\//i.test(sharedDriveUrl)) {
+  const sharedDriveLink = document.getElementById('shared-drive-link');
+  sharedDriveLink.href = sharedDriveUrl;
+  sharedDriveLink.hidden = false;
+  document.getElementById('shared-drive-status').hidden = true;
+}
+
 // Show the original example calendar until a public calendar is configured.
 const calendarId = COMMUNITY_CONFIG.googleCalendarId.trim();
 const exampleCalendar = document.getElementById('example-calendar');
@@ -118,24 +127,21 @@ if (calendarId) {
   const label = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
   const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
   const examples = [
-    { day: 10, title: 'Canyon community meeting', type: 'Meetings', description: 'Example discussion of neighborhood preparedness.' },
-    { day: 15, title: 'Neighborhood cleanup day', type: 'Volunteer', description: 'Example volunteer activity for shared spaces.' },
-    { day: 21, title: 'Home hardening workshop', type: 'Workshops', description: 'Example educational session on ember protection.' }
+    { day: 10, title: 'Canyon community meeting', description: 'Example discussion of neighborhood preparedness.' },
+    { day: 15, title: 'Neighborhood cleanup day', description: 'Example volunteer activity for shared spaces.' },
+    { day: 21, title: 'Home hardening workshop', description: 'Example educational session on ember protection.' }
   ];
   let selection = null;
-  let filter = 'All';
   const monthHeading = document.getElementById('month');
   const dayGrid = document.getElementById('days');
-  const filterButtons = [...document.querySelectorAll('#filters button')];
   const agenda = document.getElementById('agenda');
   const agendaTitle = document.getElementById('agendaTitle');
   const localDate = day => new Date(month.getFullYear(), month.getMonth(), day);
 
   function renderCalendar() {
     const showingCurrentMonth = month.getMonth() === today.getMonth() && month.getFullYear() === today.getFullYear();
-    const events = showingCurrentMonth ? examples.filter(event => filter === 'All' || event.type === filter) : [];
+    const events = showingCurrentMonth ? examples : [];
     monthHeading.textContent = monthLabel.format(month);
-    for (const button of filterButtons) button.setAttribute('aria-pressed', String(button.textContent === filter));
 
     const activeDay = dayGrid.contains(document.activeElement) && document.activeElement.dataset.day;
     dayGrid.querySelectorAll('.calendar-day, .day-spacer').forEach(cell => cell.remove());
@@ -174,7 +180,7 @@ if (calendarId) {
       row.className = 'eventrow';
       const tag = document.createElement('span');
       tag.className = 'tag';
-      tag.textContent = label.format(localDate(event.day)) + ' · ' + event.type + ' · Example only';
+      tag.textContent = label.format(localDate(event.day)) + ' · Example only';
       const title = document.createElement('strong');
       title.textContent = event.title;
       const description = document.createElement('p');
@@ -200,43 +206,39 @@ if (calendarId) {
     selection = null;
     renderCalendar();
   });
-  for (const button of filterButtons) button.addEventListener('click', () => {
-    filter = button.textContent;
-    renderCalendar();
-  });
   renderCalendar();
 }
 
 
-const contact = document.getElementById('community-contact');
-const contactStatus = document.getElementById('contact-status');
-const send = document.getElementById('contact-send');
-const endpoint = COMMUNITY_CONFIG.contactEndpoint.trim();
-const accountConnected = /^https:\/\//i.test(endpoint);
-if (accountConnected) contactStatus.textContent = 'Messages go to the neighborhood organizers.';
-contact.addEventListener('submit', async event => {
+const signup = document.getElementById('community-signup');
+const signupStatus = document.getElementById('signup-status');
+const signupSubmit = document.getElementById('signup-submit');
+const signupEndpoint = COMMUNITY_CONFIG.mailingListEndpoint.trim();
+
+signup.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!accountConnected) {
-    contactStatus.textContent = 'Preview only. The form is awaiting setup.';
-    return;
-  }
-  if (send.disabled) return;
-  const payload = new FormData(contact);
-  if (payload.get('_gotcha')) return;
-  send.disabled = true;
-  contactStatus.textContent = 'Sending…';
+  if (signupSubmit.disabled) return;
+
+  const subscriber = new FormData(signup);
+  signupSubmit.disabled = true;
+  signupStatus.textContent = 'Submitting your signup…';
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(signupEndpoint, {
       method: 'POST',
-      body: payload,
+      body: subscriber,
       headers: { Accept: 'application/json' }
     });
-    if (!response.ok) throw new Error('Delivery failed');
-    contact.reset();
-    contactStatus.textContent = 'Thank you. Your message was sent.';
+    if (!response.ok) throw new Error('Signup failed');
+    signup.reset();
+    signupStatus.textContent = 'Thanks for signing up for neighborhood updates.';
   } catch {
-    contactStatus.textContent = 'Your message could not be sent. Please try again later.';
+    signupStatus.textContent = 'We couldn’t submit your signup. Please try again.';
   } finally {
-    send.disabled = false;
+    signupSubmit.disabled = false;
   }
 });
+
+if (/^https:\/\//i.test(signupEndpoint)) {
+  signupSubmit.disabled = false;
+  signupStatus.textContent = '';
+}
