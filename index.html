@@ -98,17 +98,13 @@
 <h2 id="calendar-title">Events calendar</h2>
 <div id="example-calendar">
 <p class="demo">Example events for preview.</p>
+<div class="calendar-layout">
+<div class="calendar-month">
 <div class="calhead">
 <button aria-label="Previous month" id="prev" type="button">←</button>
 <h3 aria-live="polite" id="month">
 </h3>
 <button aria-label="Next month" id="next" type="button">→</button>
-</div>
-<div aria-label="Filter events" class="filters" id="filters" role="group">
-<button type="button">All</button>
-<button type="button">Meetings</button>
-<button type="button">Volunteer</button>
-<button type="button">Workshops</button>
 </div>
 <div aria-label="Calendar dates" class="days" id="days" role="group">
 <span aria-hidden="true" class="weekday">Sun</span>
@@ -123,30 +119,25 @@
 <button id="allDates" type="button">Show whole month</button>
 <button id="today" type="button">Today</button>
 </div>
+</div>
+<div class="calendar-agenda">
 <h3 id="agendaTitle">Upcoming events</h3>
-<div aria-live="polite" id="agenda">
+<div aria-live="polite" id="agenda"></div>
+</div>
 </div>
 </div>
 </section>
-<section aria-labelledby="contact-title" class="hubfoot" id="hub-contact"><span class="chapter-kicker">GET INVOLVED</span>
-<h2 id="contact-title">Have something to share?</h2>
-<p>Share a community announcement, suggest an event, ask a question or volunteer to help.</p>
-<form class="contact-form" id="community-contact">
-<div class="contact-grid">
-<label>Your name<input autocomplete="name" maxlength="100" name="name" required=""/>
-</label>
-<label>Email address<input autocomplete="email" maxlength="254" name="email" required="" type="email"/>
-</label>
+<section aria-labelledby="signup-title" class="hubfoot" id="hub-contact">
+<h2 id="signup-title">Join our mailing list</h2>
+<p>Get Sierra Madre Canyon updates and event announcements by email.</p>
+<form class="signup-form" id="community-signup" method="post" aria-describedby="signup-status">
+<div class="signup-names">
+<label>First name<input autocomplete="given-name" maxlength="100" name="first_name" required type="text"/></label>
+<label>Last name<input autocomplete="family-name" maxlength="100" name="last_name" required type="text"/></label>
 </div>
-<label>What would you like to share?<select name="topic" required=""><option value="">Choose a topic</option><option>Community announcement</option><option>Suggest an event</option><option>Volunteer</option><option>General question</option></select>
-</label>
-<label>Message<textarea maxlength="3000" name="message" required="" rows="5"></textarea>
-</label>
-<label aria-hidden="true" class="contact-trap">Leave blank<input autocomplete="off" name="_gotcha" tabindex="-1"/>
-</label>
-<label class="contact-consent"><input name="consent" required="" type="checkbox" value="yes"/> I agree that community administrators may use my details to respond to this message.</label>
-<p class="contact-note">Please do not include sensitive personal information. Messages are not published automatically. This form is not monitored for emergencies; call 911 for immediate danger.</p><button class="btn" id="contact-send" type="submit">Send message</button>
-<p aria-live="polite" id="contact-status" role="status">Preview only — message delivery is not yet connected.</p>
+<label>Email address<input autocomplete="email" maxlength="254" name="email" required type="email"/></label>
+<button class="btn" disabled id="signup-submit" type="submit">Sign up</button>
+<p id="signup-status" role="status">Mailing list signup is currently unavailable.</p>
 </form>
 </section>
 </div>
@@ -450,6 +441,15 @@
 <p>Check local brush clearance requirements and fire prevention resources.</p>
 </article>
 </div>
+</section>
+<section class="shared-drive" aria-labelledby="shared-drive-title">
+<div class="drive-icon" aria-hidden="true"><span></span></div>
+<div>
+<h2 id="shared-drive-title">Shared Google Drive</h2>
+<p>Find community documents and handouts in one place.</p>
+</div>
+<p id="shared-drive-status">Coming soon</p>
+<a class="btn" id="shared-drive-link" hidden target="_blank" rel="noopener noreferrer">Open shared Drive ↗</a>
 </section>
 <section aria-labelledby="apps-title" class="resource-group recommended-apps">
 <h2 id="apps-title">Apps for staying informed</h2>

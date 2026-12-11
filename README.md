@@ -11,6 +11,6 @@ Static website ready for GitHub Pages. All files, including `assets/`, must be u
 
 ## Notes
 - Uses relative file paths so it works at GitHub Pages project URLs.
-- For contact form delivery and Google Calendar, configure the two public settings at the top of `app.js`. No private API keys should go in a public repository.
-- The contact form is not connected until configured. The calendar uses sample events until configured.
-- The existing webpage layout, text, images, and logic have been preserved.
+- Set `mailingListEndpoint` in `app.js` to a public HTTPS signup endpoint that subscribes residents to the neighborhood list. The site sends `first_name`, `last_name`, and `email` as multipart form data. Enable requests from the site's origin and return a 2xx status when the provider accepts the signup. The signup button stays disabled until an endpoint is configured. Use server-side storage for any private credentials.
+- Set `googleCalendarId` in `app.js` to display a public neighborhood calendar. The site displays labeled sample events until a calendar is configured.
+- Set `sharedDriveUrl` in `app.js` to the Google Drive folder link intended for site visitors. The Resources card displays “Coming soon” while this setting is empty.
