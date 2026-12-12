@@ -197,7 +197,7 @@ button, input, textarea, select { font: inherit; }
 .calendar-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: 4px; font-weight: 750; }
 .hubfoot { background: #f0e3c7; }
 .hubfoot > p { max-width: 52ch; }
-.signup-form { margin-top: 20px; }
+.signup-form, #signup-google-form { margin-top: 20px; }
 .signup-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .signup-form label { display: block; margin-bottom: 14px; font-weight: 650; }
 .signup-form input { display: block; width: 100%; min-height: 44px; padding: 8px 11px; margin-top: 5px; color: var(--ink); background: var(--panel); border: 1px solid #827d70; border-radius: 3px; }
