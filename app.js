@@ -1,8 +1,11 @@
 
 /* Add public URLs and calendar IDs here. */
 const COMMUNITY_CONFIG = {
+  communityEmail: "canyonfireready@gmail.com",
+  mailingListFormUrl: "",
   mailingListEndpoint: "",
   googleCalendarId: "",
+  googleCalendarPublic: false,
   sharedDriveUrl: ""
 };
 
@@ -102,10 +105,10 @@ if (/^https:\/\/drive\.google\.com\//i.test(sharedDriveUrl)) {
 }
 
 // Show the original example calendar until a public calendar is configured.
-const calendarId = COMMUNITY_CONFIG.googleCalendarId.trim();
+const calendarId = COMMUNITY_CONFIG.googleCalendarId.trim() || COMMUNITY_CONFIG.communityEmail;
 const exampleCalendar = document.getElementById('example-calendar');
 
-if (calendarId) {
+if (COMMUNITY_CONFIG.googleCalendarPublic && calendarId) {
   const calendarUrl = 'https://calendar.google.com/calendar/embed?' +
     new URLSearchParams({ src: calendarId, ctz: 'America/Los_Angeles', mode: 'AGENDA' });
   const link = document.createElement('a');
@@ -214,12 +217,41 @@ const signup = document.getElementById('community-signup');
 const signupStatus = document.getElementById('signup-status');
 const signupSubmit = document.getElementById('signup-submit');
 const signupEndpoint = COMMUNITY_CONFIG.mailingListEndpoint.trim();
+const googleFormUrl = COMMUNITY_CONFIG.mailingListFormUrl.trim();
+const hasGoogleForm = /^https:\/\/(?:forms\.gle\/[a-z0-9]+(?:[?#].*)?$|docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform(?:[?#].*)?$)/i.test(googleFormUrl);
+const hasSignupEndpoint = /^https:\/\//i.test(signupEndpoint);
+
+if (hasGoogleForm) {
+  const signupLink = document.getElementById('signup-google-form');
+  signupLink.href = googleFormUrl;
+  signupLink.hidden = false;
+  signup.hidden = true;
+} else {
+  signupSubmit.disabled = false;
+  signupStatus.textContent = '';
+  if (!hasSignupEndpoint) {
+    signupSubmit.textContent = 'Open email draft';
+    signupStatus.textContent = 'Send an email to request to join the mailing list.';
+  }
+}
 
 signup.addEventListener('submit', async event => {
   event.preventDefault();
   if (signupSubmit.disabled) return;
 
   const subscriber = new FormData(signup);
+  if (!hasSignupEndpoint) {
+    const firstName = subscriber.get('first_name').trim();
+    const lastName = subscriber.get('last_name').trim();
+    const email = subscriber.get('email').trim();
+    const subject = 'Join the Sierra Madre Canyon mailing list';
+    const message = `Please add me to the Sierra Madre Canyon mailing list.\r\n\r\nFirst name: ${firstName}\r\nLast name: ${lastName}\r\nEmail address: ${email}`;
+    const draft = `mailto:${COMMUNITY_CONFIG.communityEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+    signupStatus.textContent = `Send the draft to ${COMMUNITY_CONFIG.communityEmail} to request to join.`;
+    window.location.href = draft;
+    return;
+  }
+
   signupSubmit.disabled = true;
   signupStatus.textContent = 'Submitting your signup…';
   try {
@@ -237,8 +269,3 @@ signup.addEventListener('submit', async event => {
     signupSubmit.disabled = false;
   }
 });
-
-if (/^https:\/\//i.test(signupEndpoint)) {
-  signupSubmit.disabled = false;
-  signupStatus.textContent = '';
-}
