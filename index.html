@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Sierra Madre Canyon | Community Fire Safety</title><meta content="Local wildfire preparedness guides, official alerts and community resources for Sierra Madre Canyon." name="description"/>
-<link href="styles.css?v=20261214-contact" rel="stylesheet"/>
+<link href="styles.css?v=20261214-bulletin" rel="stylesheet"/>
 </head><body>
 <a class="skip btn" href="#main-content">Skip to content</a>
 <header class="site-header">
@@ -83,20 +83,68 @@
 <div class="calendar-heading">
 <div>
 <h2 id="calendar-title">Events calendar</h2>
-<p>All times are Pacific.</p>
+<div class="calendar-meta"><span>Pacific time</span><a id="open-calendar" rel="noopener noreferrer" target="_blank">Open in Google Calendar ↗</a></div>
 </div>
-<a class="calendar-link" id="open-calendar" target="_blank" rel="noopener noreferrer">Open in Google Calendar ↗</a>
+<div class="calendar-views" role="group" aria-label="Calendar view">
+<button type="button" id="calendar-month" aria-controls="community-calendar" aria-pressed="true">
+<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 9h16M7 9v9m6-9v9M2 13.5h16"/></svg>Month</button>
+<button type="button" id="calendar-list" aria-controls="community-calendar" aria-pressed="false">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/></svg>List</button>
+</div>
 </div>
 <iframe class="live-calendar" id="community-calendar" title="Sierra Madre Canyon community events" loading="lazy"></iframe>
 </section>
 <section aria-labelledby="contact-title" class="contact-panel" id="hub-contact">
-<div class="contact-intro">
-<h2 id="contact-title">Join the contact list</h2>
-<p>Get updates about Lower Canyon gatherings, volunteer days and wildfire preparedness.</p>
-<p>Only your name and email are required. You can choose a team or select “Just keep me informed.”</p>
-<a class="contact-link" href="https://docs.google.com/forms/d/e/1FAIpQLScGJeh33UXXzHvRbGflPE5dtvVruogGK7LRibyOCxeMMz_kYA/viewform" target="_blank" rel="noopener noreferrer">Open in Google Forms ↗</a>
+<div class="contact-intro on-dark">
+<p class="eyebrow">Neighborhood signup</p>
+<h2 id="contact-title">Canyon Wildfire Readiness</h2>
+<p>Join the contact list for neighborhood gatherings, volunteer days and wildfire preparedness updates.</p>
+<svg class="contact-hills" aria-hidden="true" viewBox="0 0 480 210" preserveAspectRatio="xMidYMax slice">
+<circle cx="340" cy="82" r="47" fill="#e7b661"/>
+<path fill="#93a47d" d="M0 110 46 74 64 78 122 39 170 70 182 68 221 93 277 82 303 95 360 79 409 60 422 63 480 24V210H0Z"/>
+<path fill="#567866" d="m0 61 31 11 26 20 45 12 78 31 58-24 28-5 62-15 16 1 53-20 48-1 35-9v148H0Z"/>
+<path fill="#365b4a" d="m0 93 82 37 40 4 66 24 54-9 51-14 85-39 28 1 74-17v130H0Z"/>
+<path fill="#163229" d="m0 118 84 24 86 29 58 16 112-33 140-38v94H0Z"/>
+<path fill="#c6a66b" d="M230 166q56 8 33 13l-54 11q-18 6 40 20h55q-76-14-72-18c4-4 47-9 42-15-3-4-20-9-44-11Z"/>
+<g fill="#132e26">
+<path id="contact-pine" d="m53 12-18 48 9-4-16 34 11-4-19 38 13-4-19 38 34-10v29h10v-29l34 10-19-38 13 4-19-38 11 4-16-34 9 4Z"/>
+<use href="#contact-pine" transform="translate(64 74) scale(.62)"/>
+<use href="#contact-pine" transform="translate(383 80) scale(.56)"/>
+<use href="#contact-pine" transform="translate(402 24) scale(.92)"/>
+</g>
+</svg>
 </div>
-<iframe class="contact-form" title="Lower Canyon Wildfire Readiness contact form" loading="lazy" referrerpolicy="no-referrer" src="https://docs.google.com/forms/d/e/1FAIpQLScGJeh33UXXzHvRbGflPE5dtvVruogGK7LRibyOCxeMMz_kYA/viewform?embedded=true"></iframe>
+<form class="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLScGJeh33UXXzHvRbGflPE5dtvVruogGK7LRibyOCxeMMz_kYA/formResponse?embedded=true" method="post" target="signup-result" aria-labelledby="contact-title" aria-describedby="contact-required">
+<p class="contact-required" id="contact-required">Only your name and email are required.</p>
+<div class="contact-fields">
+<label>Name <span aria-hidden="true">*</span><input autocomplete="name" name="entry.2005620554" type="text" required pattern=".*\S.*" maxlength="200"/></label>
+<label>Email <span aria-hidden="true">*</span><input autocomplete="email" name="emailAddress" type="email" required maxlength="254"/></label>
+<label>Address<input autocomplete="street-address" name="entry.1065046570" type="text" maxlength="300"/></label>
+<label>Phone number<input autocomplete="tel" name="entry.1166974658" type="tel" maxlength="40"/></label>
+</div>
+<fieldset class="team-choice">
+<legend>I’m interested in joining</legend>
+<div class="team-options">
+<label><input type="radio" name="entry.1451712859" value="Community Team"/>Community Team</label>
+<label><input type="radio" name="entry.1451712859" value="Fire Ready Team"/>Fire Ready Team</label>
+<label><input type="radio" name="entry.1451712859" value="Both"/>Both</label>
+<label><input type="radio" name="entry.1451712859" value="Just keep me informed"/>Just keep me informed</label>
+</div>
+<button type="button" class="reset-team" hidden>Clear choice</button>
+</fieldset>
+<label>Comments<textarea name="entry.839337160" rows="3" maxlength="4000"></textarea></label>
+<input type="hidden" name="fvv" value="1"/>
+<input type="hidden" name="pageHistory" value="0"/>
+<div class="contact-submit">
+<button class="btn" type="submit">Join the list →</button>
+<p>Your details go to Canyon Neighbors.</p>
+</div>
+</form>
+<div id="signup-reply" class="signup-reply" hidden>
+<h3 tabindex="-1" id="signup-reply-title">Signup status</h3>
+<iframe name="signup-result" title="Signup confirmation or verification from Google Forms"></iframe>
+<button class="btn" type="button" id="signup-return">Back to form</button>
+</div>
 </section>
 </div>
 </div>
@@ -463,5 +511,5 @@
 <p>Community Fire Safety &amp; Resilience</p>
 </div>
 </footer>
-<script defer="" src="app.js?v=20261214-contact"></script>
+<script defer="" src="app.js?v=20261214-bulletin"></script>
 </body></html>

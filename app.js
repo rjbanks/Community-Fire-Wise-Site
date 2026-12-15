@@ -98,16 +98,67 @@ if (/^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]+(?:[?#]|$)/i.test(shar
   document.getElementById('community-documents').hidden = false;
 }
 
-// Keep one public calendar URL for the embedded agenda and the direct link.
+// Keep Google in charge of event updates, recurrence and Pacific time.
 const calendarId = COMMUNITY_CONFIG.googleCalendarId.trim();
 if (calendarId) {
-  const calendarUrl = 'https://calendar.google.com/calendar/embed?' +
-    new URLSearchParams({ src: calendarId, ctz: 'America/Los_Angeles', mode: 'AGENDA' });
-  document.getElementById('open-calendar').href = calendarUrl;
-  document.getElementById('community-calendar').src = calendarUrl;
+  const calendar = document.getElementById('community-calendar');
+  const calendarLink = document.getElementById('open-calendar');
+  const month = document.getElementById('calendar-month');
+  const list = document.getElementById('calendar-list');
+  const calendarBase = 'https://calendar.google.com/calendar/embed?';
+  function displayCalendar(mode) {
+    const params = { src: calendarId, ctz: 'America/Los_Angeles', mode };
+    calendarLink.href = calendarBase + new URLSearchParams(params);
+    calendar.src = calendarBase + new URLSearchParams({
+      ...params, showTitle: '0', showPrint: '0', showTabs: '0',
+      showCalendars: '0', showTz: '0', color: '#29463b', bgcolor: '#fffaf0'
+    });
+    month.setAttribute('aria-pressed', String(mode === 'MONTH'));
+    list.setAttribute('aria-pressed', String(mode === 'AGENDA'));
+    calendar.title = mode === 'MONTH' ? 'Community events by month' : 'Upcoming community events';
+  }
+  month.addEventListener('click', () => {
+    if (month.getAttribute('aria-pressed') !== 'true') displayCalendar('MONTH');
+  });
+  list.addEventListener('click', () => {
+    if (list.getAttribute('aria-pressed') !== 'true') displayCalendar('AGENDA');
+  });
+  displayCalendar('MONTH');
 } else {
   document.getElementById('hub-events').hidden = true;
   document.querySelector('#together-page a[href="#together/events"]').hidden = true;
 }
+
+// The team question is optional. Clear only that answer, preserving the contact fields.
+const team = document.querySelector('.team-choice');
+const clearTeam = team.querySelector('.reset-team');
+function syncTeamChoice() {
+  clearTeam.hidden = !team.querySelector('input:checked');
+}
+team.addEventListener('change', syncTeamChoice);
+window.addEventListener('pageshow', syncTeamChoice);
+clearTeam.addEventListener('click', () => {
+  const choice = team.querySelector('input:checked');
+  if (choice) {
+    choice.checked = false;
+    choice.focus();
+  }
+  syncTeamChoice();
+});
+
+// Render the actual response in place. Never infer success from a cross-origin load.
+const signupForm = document.querySelector('.contact-form');
+const signupReply = document.getElementById('signup-reply');
+signupForm.addEventListener('submit', () => {
+  signupReply.hidden = false;
+  signupForm.hidden = true;
+  document.getElementById('signup-reply-title').focus();
+});
+document.getElementById('signup-return').addEventListener('click', () => {
+  signupReply.hidden = true;
+  signupReply.querySelector('iframe').src = 'about:blank';
+  signupForm.hidden = false;
+  signupForm.querySelector('input').focus();
+});
 
 route(false);
