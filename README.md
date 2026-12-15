@@ -66,9 +66,9 @@ The site uses hash-based navigation and relative asset paths. Preserve the direc
 
 ## Publishing and Maintenance
 
-The production website is hosted on GitHub Pages at **[canyonfireready.org](https://canyonfireready.org/)**.
+The production website is hosted on Cloudflare Pages at **[canyonfireready.org](https://canyonfireready.org/)**.
 
-The `main` branch is the production source. For ongoing updates:
+GitHub hosts the source repository; Cloudflare Pages hosts the production website. For ongoing updates:
 
 1. Create a dedicated development branch for the proposed changes.
 2. Preview locally and review the pages on both desktop and mobile.
@@ -76,7 +76,7 @@ The `main` branch is the production source. For ongoing updates:
 4. Open a pull request and review the changes before merging.
 5. After publication, confirm the affected pages at the production domain.
 
-Preserve the existing GitHub Pages configuration and custom-domain settings. Routine content and design changes should not require modifying hosting or DNS.
+Preserve the existing Cloudflare Pages deployment configuration and custom-domain settings. Routine content and design changes should not require modifying hosting or DNS.
 
 For changes to wildfire preparedness content, refer to current official guidance from the City of Sierra Madre, CAL FIRE and other appropriate authorities. Avoid publishing unverified incident reports or presenting community guidance as an official evacuation instruction.
 
