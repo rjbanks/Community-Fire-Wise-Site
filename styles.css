@@ -414,8 +414,5 @@ button, input, textarea, select { font: inherit; }
   .menu-toggle { padding-inline: 10px; }
 }
 
-/* Community bulletin and calendar */
-.bulletin-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; }
-.bulletin-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; }
 .tag, .chapter-kicker { color: var(--clay); font-size: .77rem; font-weight: 780; }
 .chapter-kicker { display: block; margin-bottom: 7px; letter-spacing: .1em; }

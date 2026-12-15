@@ -163,7 +163,6 @@ if (calendarId) {
   displayCalendar();
 } else {
   document.getElementById('hub-events').hidden = true;
-  document.querySelector('#together-page a[href="#together/events"]').hidden = true;
 }
 
 // The team question is optional. Clear only that answer, preserving the contact fields.
