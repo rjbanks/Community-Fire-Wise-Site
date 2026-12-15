@@ -15,9 +15,9 @@ const pages = new Map([
   ['resources-guide', document.getElementById('resources-page')]
 ]);
 const pageTitles = {
-  'home-guide': 'Protect your home',
-  'landscape-guide': 'Prepare your landscaping',
-  'together': 'Stronger together',
+  'home-guide': 'Protect Your Home',
+  'landscape-guide': 'Prepare Your Landscaping',
+  'together': 'Stronger Together',
   'resources-guide': 'Resources'
 };
 const menu = document.querySelector('.menu-toggle');
@@ -133,7 +133,7 @@ if (calendarId) {
     period.textContent = isList ? 'From ' + label : label;
     month.setAttribute('aria-pressed', String(!isList));
     list.setAttribute('aria-pressed', String(isList));
-    calendar.title = 'Community events ' + (isList ? 'from ' : 'in ') + label;
+    calendar.title = 'Community Events ' + (isList ? 'from ' : 'in ') + label;
     const params = new URLSearchParams({
       src: calendarId, ctz: timeZone, mode,
       dates: dateKey(from) + '/' + dateKey(monthStart(start, 1)),
