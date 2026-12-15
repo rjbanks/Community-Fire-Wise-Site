@@ -249,10 +249,9 @@ button, input, textarea, select { font: inherit; }
   background: var(--cream);
   content: "";
 }
-#shared-drive-status { font-size: .9rem; font-weight: 650; }
 @media (max-width: 600px) {
   .shared-drive { grid-template-columns: auto minmax(0, 1fr); }
-  #shared-drive-status, #shared-drive-link { grid-column: 2; justify-self: start; }
+  #shared-drive-link { grid-column: 2; justify-self: start; }
 }
 .local-resources { padding: clamp(16px, 2.8vw, 30px); background: #efe4ca; border-left: 4px solid var(--ochre); border-radius: 4px; }
 .local-actions, .app-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 22px; margin-top: 12px; }

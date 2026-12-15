@@ -3,7 +3,7 @@
 const COMMUNITY_CONFIG = {
   mailingListEndpoint: "",
   googleCalendarId: "7ad4007db83c5429c430331aa9365bb6bd3cccb252138a873c9b8346f7480637@group.calendar.google.com",
-  sharedDriveUrl: ""
+  sharedDriveUrl: "https://drive.google.com/drive/folders/1ADK4oOftElWAREZClM9oZhhRJVIHjrfI?usp=sharing"
 };
 
 const main = document.querySelector('main');
@@ -91,14 +91,11 @@ document.querySelector('.skip').addEventListener('click', event => {
   main.focus();
 });
 window.addEventListener('hashchange', () => route(true));
-route(false);
 
 const sharedDriveUrl = COMMUNITY_CONFIG.sharedDriveUrl.trim();
-if (/^https:\/\/drive\.google\.com\//i.test(sharedDriveUrl)) {
-  const sharedDriveLink = document.getElementById('shared-drive-link');
-  sharedDriveLink.href = sharedDriveUrl;
-  sharedDriveLink.hidden = false;
-  document.getElementById('shared-drive-status').hidden = true;
+if (/^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]+(?:[?#]|$)/i.test(sharedDriveUrl)) {
+  document.getElementById('shared-drive-link').href = sharedDriveUrl;
+  document.getElementById('community-documents').hidden = false;
 }
 
 // Keep one public calendar URL for the embedded agenda and the direct link.
@@ -145,3 +142,5 @@ if (/^https:\/\//i.test(signupEndpoint)) {
   document.getElementById('hub-contact').hidden = false;
   signupSubmit.disabled = false;
 }
+
+route(false);
