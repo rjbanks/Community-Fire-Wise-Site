@@ -188,13 +188,31 @@ button, input, textarea, select { font: inherit; }
   border-radius: 4px;
   scroll-margin-top: 16px;
 }
-.calendar { padding: clamp(14px, 2.4vw, 28px); }
+.calendar { overflow: clip; }
 .calendar h2, .contact-panel h2 { font-size: clamp(1.85rem, 3vw, 2.55rem); }
-.calendar-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; margin-bottom: 18px; }
-.calendar-heading h2 { color: var(--pine); margin-bottom: 5px; }
-.calendar-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; color: var(--muted); font-size: .92rem; }
-.calendar-meta a { padding-block: 3px; font-weight: 700; }
-.calendar-views { display: inline-flex; padding: 3px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); }
+.calendar-heading { position: relative; padding: 20px clamp(20px, 3vw, 34px); }
+.calendar-heading h2 { margin-bottom: 5px; }
+.calendar-heading > div { position: relative; z-index: 1; }
+.calendar-heading p { font-weight: 550; color: #eedbb7; font-size: .94rem; }
+.calendar-ridge { width: min(44%, 450px); position: absolute; bottom: 0; right: 0; }
+.calendar-toolbar { display: flex; align-items: center; gap: 22px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+.calendar-dates { display: flex; align-items: center; gap: 8px; }
+.calendar-dates h3 { min-width: 10.5em; font-size: 1.18rem; text-align: center; color: var(--pine); letter-spacing: -.02em; }
+.calendar-dates button, #calendar-today {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--pine);
+  cursor: pointer;
+}
+.calendar-dates button:hover, #calendar-today:hover { background: var(--cream); border-color: var(--ochre); }
+#calendar-today { padding: 0 17px; font-weight: 700; }
+.calendar-dates svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.calendar-views { margin-left: auto; display: inline-flex; padding: 3px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); }
 .calendar-views button {
   display: inline-flex;
   align-items: center;
@@ -212,8 +230,20 @@ button, input, textarea, select { font: inherit; }
 .calendar-views button:hover { background: var(--cream); }
 .calendar-views button[aria-pressed="true"] { color: var(--paper); background: var(--pine); }
 .calendar-views svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.live-calendar { display: block; width: 100%; height: clamp(530px, 72vh, 740px); border: 1px solid var(--line); border-radius: 4px; background: white; }
+.live-calendar { display: block; width: 100%; height: clamp(480px, 65vh, 680px); border: 0; background: var(--panel); }
 
+@media (max-width: 775px) {
+  .calendar-ridge { width: 35%; }
+  .calendar-toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; padding: 12px; }
+  .calendar-dates { grid-column: 1 / -1; justify-content: space-between; }
+  .calendar-dates h3 { min-width: 0; font-size: 1.08rem; }
+  #calendar-today { padding: 0 12px; }
+  .calendar-views { width: 100%; }
+  .calendar-views button { flex: 1; padding-inline: 5px; gap: 5px; }
+}
+@media (max-width: 380px) {
+  .calendar-views svg { display: none; }
+}
 .contact-panel { display: grid; grid-template-columns: minmax(250px, 35%) minmax(0, 1fr); }
 .contact-intro { position: relative; padding: clamp(26px, 3.2vw, 46px); padding-bottom: 182px; }
 .contact-intro h2 { color: var(--paper); margin: 0 0 18px; }
@@ -259,11 +289,10 @@ button, input, textarea, select { font: inherit; }
   .contact-hills { width: 33%; left: auto; }
 }
 @media (max-width: 620px) {
-  .calendar { padding: 16px 6px 6px; }
-  .calendar-heading { padding-inline: 8px; margin-bottom: 12px; }
-  .calendar-views { width: 100%; }
-  .calendar-views button { flex: 1; padding-inline: 8px; }
-  .live-calendar { height: 490px; }
+  .calendar-ridge { display: none; }
+  .calendar-heading { padding: 16px; }
+  .calendar-heading h2 { font-size: clamp(1.55rem, 6.5vw, 1.85rem); }
+  .live-calendar { height: 450px; }
   .contact-intro, .contact-form, .signup-reply { padding: 20px 16px; }
   .contact-hills { display: none; }
   .contact-fields, .team-options { grid-template-columns: minmax(0,1fr); }

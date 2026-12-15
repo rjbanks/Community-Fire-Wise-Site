@@ -98,32 +98,69 @@ if (/^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]+(?:[?#]|$)/i.test(shar
   document.getElementById('community-documents').hidden = false;
 }
 
-// Keep Google in charge of event updates, recurrence and Pacific time.
+// Use the public calendar only. Pacific dates are carried as UTC civil dates
+// so local browser time and daylight-saving changes never shift the selected day.
 const calendarId = COMMUNITY_CONFIG.googleCalendarId.trim();
 if (calendarId) {
   const calendar = document.getElementById('community-calendar');
-  const calendarLink = document.getElementById('open-calendar');
+  const period = document.getElementById('calendar-period');
   const month = document.getElementById('calendar-month');
   const list = document.getElementById('calendar-list');
-  const calendarBase = 'https://calendar.google.com/calendar/embed?';
-  function displayCalendar(mode) {
-    const params = { src: calendarId, ctz: 'America/Los_Angeles', mode };
-    calendarLink.href = calendarBase + new URLSearchParams(params);
-    calendar.src = calendarBase + new URLSearchParams({
-      ...params, showTitle: '0', showPrint: '0', showTabs: '0',
+  const timeZone = 'America/Los_Angeles';
+  const pacific = new Intl.DateTimeFormat('en-US', {
+    timeZone, year: 'numeric', month: 'numeric', day: 'numeric'
+  });
+
+  function todayPacific() {
+    const parts = Object.fromEntries(pacific.formatToParts(new Date()).map(p => [p.type, p.value]));
+    return new Date(Date.UTC(+parts.year, parts.month - 1, +parts.day));
+  }
+  function monthStart(date, offset = 0) {
+    return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + offset, 1));
+  }
+  const dateKey = date => date.toISOString().slice(0, 10).replaceAll('-', '');
+  let start = monthStart(todayPacific());
+  let mode = 'MONTH';
+
+  function displayCalendar() {
+    const today = todayPacific();
+    const isList = mode === 'AGENDA';
+    // List view starts today for the current month, or on the first of any other month.
+    const from = isList && +start === +monthStart(today) ? today : start;
+    const label = from.toLocaleDateString('en-US', isList
+      ? { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }
+      : { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    period.textContent = isList ? 'From ' + label : label;
+    month.setAttribute('aria-pressed', String(!isList));
+    list.setAttribute('aria-pressed', String(isList));
+    calendar.title = 'Community events ' + (isList ? 'from ' : 'in ') + label;
+    const params = new URLSearchParams({
+      src: calendarId, ctz: timeZone, mode,
+      dates: dateKey(from) + '/' + dateKey(monthStart(start, 1)),
+      showTitle: '0', showPrint: '0', showTabs: '0', showDate: '0', showNav: '0',
       showCalendars: '0', showTz: '0', color: '#29463b', bgcolor: '#fffaf0'
     });
-    month.setAttribute('aria-pressed', String(mode === 'MONTH'));
-    list.setAttribute('aria-pressed', String(mode === 'AGENDA'));
-    calendar.title = mode === 'MONTH' ? 'Community events by month' : 'Upcoming community events';
+    calendar.src = 'https://calendar.google.com/calendar/embed?' + params;
   }
-  month.addEventListener('click', () => {
-    if (month.getAttribute('aria-pressed') !== 'true') displayCalendar('MONTH');
+
+  for (const [button, view] of [[month, 'MONTH'], [list, 'AGENDA']]) {
+    button.addEventListener('click', () => {
+      if (mode === view) return;
+      mode = view;
+      displayCalendar();
+    });
+  }
+  for (const [id, offset] of [['calendar-prev', -1], ['calendar-next', 1]]) {
+    document.getElementById(id).addEventListener('click', () => {
+      start = monthStart(start, offset);
+      displayCalendar();
+    });
+  }
+  document.getElementById('calendar-today').addEventListener('click', () => {
+    start = monthStart(todayPacific());
+    displayCalendar();
   });
-  list.addEventListener('click', () => {
-    if (list.getAttribute('aria-pressed') !== 'true') displayCalendar('AGENDA');
-  });
-  displayCalendar('MONTH');
+  displayCalendar();
 } else {
   document.getElementById('hub-events').hidden = true;
   document.querySelector('#together-page a[href="#together/events"]').hidden = true;

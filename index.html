@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Sierra Madre Canyon | Community Fire Safety</title><meta content="Local wildfire preparedness guides, official alerts and community resources for Sierra Madre Canyon." name="description"/>
-<link href="styles.css?v=20261214-bulletin" rel="stylesheet"/>
+<link href="styles.css?v=20261214-events" rel="stylesheet"/>
 </head><body>
 <a class="skip btn" href="#main-content">Skip to content</a>
 <header class="site-header">
@@ -80,11 +80,37 @@
 <div class="wrap section-space">
 <div class="hubgrid">
 <section aria-labelledby="calendar-title" class="calendar" id="hub-events">
-<div class="calendar-heading">
+<header class="calendar-heading on-dark">
 <div>
-<h2 id="calendar-title">Events calendar</h2>
-<div class="calendar-meta"><span>Pacific time</span><a id="open-calendar" rel="noopener noreferrer" target="_blank">Open in Google Calendar ↗</a></div>
+<h2 id="calendar-title">Announcement and Events</h2>
+<p>All times are Pacific.</p>
 </div>
+<svg viewBox="0 0 500 122" aria-hidden="true" class="calendar-ridge">
+<circle cx="333" cy="62" r="40" fill="#edbf70"/>
+<path fill="#93a47d" d="M72 122 165 85 189 86 249 53 275 65 293 64 329 76 378 55 397 59 459 22 500 42V122Z"/>
+<path fill="#547663" d="M0 122 125 88 145 91 198 75 246 84 272 75 344 89 391 67 424 70 481 49 500 53V122Z"/>
+<path fill="#365b4a" d="m59 122 78-20 32 3 54-14 108 16 77-20 36 2 56-19v52Z"/>
+<path fill="#132e26" d="m0 122 126-13 35-2 81 10 112-5 146-28v38Z"/>
+<g fill="#132e26">
+<use href="#contact-pine" transform="translate(99 41) scale(.43)"/>
+<use href="#contact-pine" transform="translate(132 61) scale(.31)"/>
+<use href="#contact-pine" transform="translate(378 58) scale(.36)"/>
+<use href="#contact-pine" transform="translate(407 25) scale(.54)"/>
+<use href="#contact-pine" transform="translate(435 5) scale(.71)"/>
+</g>
+</svg>
+</header>
+<div class="calendar-toolbar">
+<div class="calendar-dates" role="group" aria-label="Change month">
+<button type="button" id="calendar-prev" aria-label="Previous month" aria-controls="community-calendar">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>
+</button>
+<h3 id="calendar-period" aria-live="polite" aria-atomic="true"></h3>
+<button type="button" id="calendar-next" aria-label="Next month" aria-controls="community-calendar">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg>
+</button>
+</div>
+<button type="button" id="calendar-today" aria-controls="community-calendar">Today</button>
 <div class="calendar-views" role="group" aria-label="Calendar view">
 <button type="button" id="calendar-month" aria-controls="community-calendar" aria-pressed="true">
 <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="2"/><path d="M6 2v4m8-4v4M2 9h16M7 9v9m6-9v9M2 13.5h16"/></svg>Month</button>
@@ -92,7 +118,7 @@
 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h1m4 0h11M2 10h1m4 0h11M2 16h1m4 0h11"/></svg>List</button>
 </div>
 </div>
-<iframe class="live-calendar" id="community-calendar" title="Sierra Madre Canyon community events" loading="lazy"></iframe>
+<iframe class="live-calendar" id="community-calendar" title="Sierra Madre Canyon community events" loading="lazy" referrerpolicy="no-referrer" credentialless></iframe>
 </section>
 <section aria-labelledby="contact-title" class="contact-panel" id="hub-contact">
 <div class="contact-intro on-dark">
@@ -511,5 +537,5 @@
 <p>Community Fire Safety &amp; Resilience</p>
 </div>
 </footer>
-<script defer="" src="app.js?v=20261214-bulletin"></script>
+<script defer="" src="app.js?v=20261214-events"></script>
 </body></html>
