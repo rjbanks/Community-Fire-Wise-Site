@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Sierra Madre Canyon | Community Fire Safety</title><meta content="Local wildfire preparedness guides, official alerts and community resources for Sierra Madre Canyon." name="description"/>
-<link href="styles.css" rel="stylesheet"/>
+<link href="styles.css?v=20261214-calendar" rel="stylesheet"/>
 </head><body>
 <a class="skip btn" href="#main-content">Skip to content</a>
 <header class="site-header">
@@ -75,59 +75,17 @@
 </div>
 <div class="wrap section-space">
 <div class="hubgrid">
-<section aria-labelledby="bulletin-title" class="bulletin">
-<div class="eyebrow">Around the canyon</div>
-<h2 id="bulletin-title">Announcements</h2>
-<div class="bulletin-items">
-<article><span class="tag">Community initiative · Example</span>
-<h3>Building our Firewise community</h3>
-<p>Learn how neighbors could organize preparedness activities across our six geographic sectors.</p>
-</article>
-<article><span class="tag">Seasonal preparedness · Example</span>
-<h3>Make the first five feet count</h3>
-<p>Review the area around your home and remove combustible debris.</p><a href="https://www.readyforwildfire.org/">Official CAL FIRE resources →</a>
-</article>
-<article><span class="tag">Volunteer opportunities · Example</span>
-<h3>Neighbors helping neighbors</h3>
-<p>Future opportunities could include community cleanup days and preparedness workshops.</p>
-</article>
-</div>
-</section>
 <section aria-labelledby="calendar-title" class="calendar" id="hub-events">
-<div class="eyebrow">Make time for community</div>
+<div class="calendar-heading">
+<div>
 <h2 id="calendar-title">Events calendar</h2>
-<div id="example-calendar">
-<p class="demo">Example events for preview.</p>
-<div class="calendar-layout">
-<div class="calendar-month">
-<div class="calhead">
-<button aria-label="Previous month" id="prev" type="button">←</button>
-<h3 aria-live="polite" id="month">
-</h3>
-<button aria-label="Next month" id="next" type="button">→</button>
+<p>All times are Pacific.</p>
 </div>
-<div aria-label="Calendar dates" class="days" id="days" role="group">
-<span aria-hidden="true" class="weekday">Sun</span>
-<span aria-hidden="true" class="weekday">Mon</span>
-<span aria-hidden="true" class="weekday">Tue</span>
-<span aria-hidden="true" class="weekday">Wed</span>
-<span aria-hidden="true" class="weekday">Thu</span>
-<span aria-hidden="true" class="weekday">Fri</span>
-<span aria-hidden="true" class="weekday">Sat</span>
+<a class="calendar-link" id="open-calendar" target="_blank" rel="noopener noreferrer">Open in Google Calendar ↗</a>
 </div>
-<div class="calendar-actions">
-<button id="allDates" type="button">Show whole month</button>
-<button id="today" type="button">Today</button>
-</div>
-</div>
-<div class="calendar-agenda">
-<h3 id="agendaTitle">Upcoming events</h3>
-<div aria-live="polite" id="agenda"></div>
-</div>
-</div>
-</div>
+<iframe class="live-calendar" id="community-calendar" title="Sierra Madre Canyon community events" loading="lazy"></iframe>
 </section>
-<section aria-labelledby="signup-title" class="hubfoot" id="hub-contact">
+<section hidden aria-labelledby="signup-title" class="hubfoot" id="hub-contact">
 <h2 id="signup-title">Join our mailing list</h2>
 <p>Get Sierra Madre Canyon updates and event announcements by email.</p>
 <form class="signup-form" id="community-signup" method="post" aria-describedby="signup-status">
@@ -137,7 +95,7 @@
 </div>
 <label>Email address<input autocomplete="email" maxlength="254" name="email" required type="email"/></label>
 <button class="btn" disabled id="signup-submit" type="submit">Sign up</button>
-<p id="signup-status" role="status">Mailing list signup is currently unavailable.</p>
+<p id="signup-status" role="status"></p>
 </form>
 </section>
 </div>
@@ -506,5 +464,5 @@
 <p>Community Fire Safety &amp; Resilience</p>
 </div>
 </footer>
-<script defer="" src="app.js"></script>
+<script defer="" src="app.js?v=20261214-calendar"></script>
 </body></html>

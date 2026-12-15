@@ -2,7 +2,7 @@
 /* Add public URLs and calendar IDs here. */
 const COMMUNITY_CONFIG = {
   mailingListEndpoint: "",
-  googleCalendarId: "",
+  googleCalendarId: "7ad4007db83c5429c430331aa9365bb6bd3cccb252138a873c9b8346f7480637@group.calendar.google.com",
   sharedDriveUrl: ""
 };
 
@@ -101,114 +101,17 @@ if (/^https:\/\/drive\.google\.com\//i.test(sharedDriveUrl)) {
   document.getElementById('shared-drive-status').hidden = true;
 }
 
-// Show the original example calendar until a public calendar is configured.
+// Keep one public calendar URL for the embedded agenda and the direct link.
 const calendarId = COMMUNITY_CONFIG.googleCalendarId.trim();
-const exampleCalendar = document.getElementById('example-calendar');
-
 if (calendarId) {
   const calendarUrl = 'https://calendar.google.com/calendar/embed?' +
     new URLSearchParams({ src: calendarId, ctz: 'America/Los_Angeles', mode: 'AGENDA' });
-  const link = document.createElement('a');
-  link.className = 'calendar-link';
-  link.href = calendarUrl;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = 'Open the community calendar ↗';
-  const frame = document.createElement('iframe');
-  frame.className = 'live-calendar';
-  frame.title = 'Sierra Madre Canyon community events';
-  frame.loading = 'lazy';
-  frame.src = calendarUrl;
-  exampleCalendar.replaceWith(link, frame);
+  document.getElementById('open-calendar').href = calendarUrl;
+  document.getElementById('community-calendar').src = calendarUrl;
 } else {
-  const today = new Date();
-  const month = new Date(today.getFullYear(), today.getMonth(), 1);
-  const dateKey = date => String(date.getDate());
-  const label = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' });
-  const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
-  const examples = [
-    { day: 10, title: 'Canyon community meeting', description: 'Example discussion of neighborhood preparedness.' },
-    { day: 15, title: 'Neighborhood cleanup day', description: 'Example volunteer activity for shared spaces.' },
-    { day: 21, title: 'Home hardening workshop', description: 'Example educational session on ember protection.' }
-  ];
-  let selection = null;
-  const monthHeading = document.getElementById('month');
-  const dayGrid = document.getElementById('days');
-  const agenda = document.getElementById('agenda');
-  const agendaTitle = document.getElementById('agendaTitle');
-  const localDate = day => new Date(month.getFullYear(), month.getMonth(), day);
-
-  function renderCalendar() {
-    const showingCurrentMonth = month.getMonth() === today.getMonth() && month.getFullYear() === today.getFullYear();
-    const events = showingCurrentMonth ? examples : [];
-    monthHeading.textContent = monthLabel.format(month);
-
-    const activeDay = dayGrid.contains(document.activeElement) && document.activeElement.dataset.day;
-    dayGrid.querySelectorAll('.calendar-day, .day-spacer').forEach(cell => cell.remove());
-    for (let i = 0; i < month.getDay(); i++) {
-      const blank = document.createElement('span');
-      blank.className = 'day-spacer';
-      blank.setAttribute('aria-hidden', 'true');
-      dayGrid.append(blank);
-    }
-    const lastDay = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-    for (let day = 1; day <= lastDay; day++) {
-      const button = document.createElement('button');
-      const eventCount = events.filter(event => event.day === day).length;
-      button.type = 'button';
-      button.textContent = day;
-      button.dataset.day = day;
-      button.className = 'calendar-day';
-      button.setAttribute('aria-label', label.format(localDate(day)) + (eventCount ? ', example event' : ''));
-      button.setAttribute('aria-pressed', String(selection === day));
-      if (showingCurrentMonth && dateKey(today) === button.dataset.day) button.setAttribute('aria-current', 'date');
-      if (eventCount) button.classList.add('has-event');
-      button.addEventListener('click', () => {
-        selection = day;
-        renderCalendar();
-      });
-      dayGrid.append(button);
-    }
-    if (activeDay) dayGrid.querySelector('[data-day="' + activeDay + '"]')?.focus({ preventScroll: true });
-
-    agendaTitle.textContent = selection ? label.format(localDate(selection)) : 'This month';
-    const visibleEvents = selection ? events.filter(event => event.day === selection) : events;
-    agenda.replaceChildren();
-    if (!visibleEvents.length) agenda.textContent = 'No example events for this selection.';
-    for (const event of visibleEvents) {
-      const row = document.createElement('article');
-      row.className = 'eventrow';
-      const tag = document.createElement('span');
-      tag.className = 'tag';
-      tag.textContent = label.format(localDate(event.day)) + ' · Example only';
-      const title = document.createElement('strong');
-      title.textContent = event.title;
-      const description = document.createElement('p');
-      description.textContent = event.description;
-      row.append(tag, title, description);
-      agenda.append(row);
-    }
-  }
-
-  function moveMonth(change) {
-    month.setMonth(month.getMonth() + change);
-    selection = null;
-    renderCalendar();
-  }
-  document.getElementById('prev').addEventListener('click', () => moveMonth(-1));
-  document.getElementById('next').addEventListener('click', () => moveMonth(1));
-  document.getElementById('today').addEventListener('click', () => {
-    month.setFullYear(today.getFullYear(), today.getMonth(), 1);
-    selection = today.getDate();
-    renderCalendar();
-  });
-  document.getElementById('allDates').addEventListener('click', () => {
-    selection = null;
-    renderCalendar();
-  });
-  renderCalendar();
+  document.getElementById('hub-events').hidden = true;
+  document.querySelector('#together-page a[href="#together/events"]').hidden = true;
 }
-
 
 const signup = document.getElementById('community-signup');
 const signupStatus = document.getElementById('signup-status');
@@ -239,6 +142,6 @@ signup.addEventListener('submit', async event => {
 });
 
 if (/^https:\/\//i.test(signupEndpoint)) {
+  document.getElementById('hub-contact').hidden = false;
   signupSubmit.disabled = false;
-  signupStatus.textContent = '';
 }
