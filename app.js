@@ -1,7 +1,6 @@
 
 /* Add public URLs and calendar IDs here. */
 const COMMUNITY_CONFIG = {
-  mailingListEndpoint: "",
   googleCalendarId: "7ad4007db83c5429c430331aa9365bb6bd3cccb252138a873c9b8346f7480637@group.calendar.google.com",
   sharedDriveUrl: "https://drive.google.com/drive/folders/1ADK4oOftElWAREZClM9oZhhRJVIHjrfI?usp=sharing"
 };
@@ -57,6 +56,7 @@ function route(moveFocus) {
   const hash = location.hash.slice(1);
   let [name, section] = hash.split('/');
   if (name === 'together' && section === 'events') section = 'hub-events';
+  if (name === 'together' && section === 'contact') section = 'hub-contact';
   if (!pages.has(name)) {
     section = name;
     const anchor = section && document.getElementById(section);
@@ -108,39 +108,6 @@ if (calendarId) {
 } else {
   document.getElementById('hub-events').hidden = true;
   document.querySelector('#together-page a[href="#together/events"]').hidden = true;
-}
-
-const signup = document.getElementById('community-signup');
-const signupStatus = document.getElementById('signup-status');
-const signupSubmit = document.getElementById('signup-submit');
-const signupEndpoint = COMMUNITY_CONFIG.mailingListEndpoint.trim();
-
-signup.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (signupSubmit.disabled) return;
-
-  const subscriber = new FormData(signup);
-  signupSubmit.disabled = true;
-  signupStatus.textContent = 'Submitting your signup…';
-  try {
-    const response = await fetch(signupEndpoint, {
-      method: 'POST',
-      body: subscriber,
-      headers: { Accept: 'application/json' }
-    });
-    if (!response.ok) throw new Error('Signup failed');
-    signup.reset();
-    signupStatus.textContent = 'Thanks for signing up for neighborhood updates.';
-  } catch {
-    signupStatus.textContent = 'We couldn’t submit your signup. Please try again.';
-  } finally {
-    signupSubmit.disabled = false;
-  }
-});
-
-if (/^https:\/\//i.test(signupEndpoint)) {
-  document.getElementById('hub-contact').hidden = false;
-  signupSubmit.disabled = false;
 }
 
 route(false);

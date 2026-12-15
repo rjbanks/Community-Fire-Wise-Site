@@ -180,7 +180,7 @@ button, input, textarea, select { font: inherit; }
 .hubgrid h2 { margin-bottom: 12px; }
 .resource-group article { padding-block: 14px; border-top: 1px solid var(--line); }
 .resource-group article p { margin-top: .35rem; color: var(--muted); }
-.calendar, .hubfoot {
+.calendar, .contact-panel {
   min-width: 0;
   padding: clamp(16px, 2.4vw, 28px);
   border: 1px solid var(--line);
@@ -188,21 +188,37 @@ button, input, textarea, select { font: inherit; }
   border-radius: 4px;
 }
 .calendar { background: var(--panel); }
-.calendar h2, .hubfoot h2 { font-size: clamp(1.85rem, 2.9vw, 2.45rem); }
+.calendar h2, .contact-panel h2 { font-size: clamp(1.85rem, 2.9vw, 2.45rem); }
 .calendar-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 16px; }
 .calendar-heading h2 { margin-bottom: 4px; }
 .calendar-heading p { color: var(--muted); margin: 0; }
 .live-calendar { display: block; width: 100%; height: clamp(420px, 66vh, 680px); border: 1px solid var(--line); background: white; }
 .calendar-link { display: inline-flex; align-items: center; min-height: 44px; margin-block: 4px; font-weight: 750; }
-.hubfoot { background: #f0e3c7; }
-.hubfoot > p { max-width: 52ch; }
-.signup-form { margin-top: 20px; }
-.signup-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.signup-form label { display: block; margin-bottom: 14px; font-weight: 650; }
-.signup-form input { display: block; width: 100%; min-height: 44px; padding: 8px 11px; margin-top: 5px; color: var(--ink); background: var(--panel); border: 1px solid #827d70; border-radius: 3px; }
-.signup-form button { cursor: pointer; }
-.signup-form button:disabled { opacity: .7; cursor: default; background: var(--ochre); }
-#signup-status:not(:empty) { margin-top: 10px; font-size: .92rem; }
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 672px);
+  align-items: start;
+  gap: clamp(20px, 3vw, 44px);
+  background: #f1e7d1;
+}
+.contact-intro { position: sticky; top: 32px; padding-top: 12px; }
+.contact-intro p { max-width: 48ch; margin-block: 12px; }
+.contact-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; }
+.contact-form { display: block; width: 100%; height: 1680px; border: 0; }
+@media (max-width: 1140px) {
+  .contact-panel { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; }
+  .contact-intro { position: static; width: min(100%, 640px); padding-top: 0; }
+  .contact-intro p { max-width: none; }
+  .contact-form { max-width: 672px; }
+}
+@media (max-width: 780px) {
+  .contact-form { height: 1800px; }
+}
+@media (max-width: 520px) {
+  .contact-panel { padding-inline: 0; }
+  .contact-intro { padding-inline: 16px; }
+  .contact-form { height: 2020px; }
+}
 
 .resources-list { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(22px,4vw,48px) clamp(22px,4vw,48px); }
 .resource-group h2 { margin: 0 0 13px; }
@@ -302,7 +318,7 @@ button, input, textarea, select { font: inherit; }
   .card div { padding: 12px; }
   .card h3 { font-size: 1.08rem; }
   .card p { font-size: .88rem; }
-  .zone-index, .local-actions, .signup-names { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .zone-index, .local-actions { grid-template-columns: minmax(0,1fr); gap: 7px; }
   .zone-index a { border-top: 1px solid var(--line); border-left: 3px solid var(--ochre); }
 }
 
@@ -320,10 +336,10 @@ button, input, textarea, select { font: inherit; }
 }
 
 /* Community bulletin and calendar */
-#together-page .banner-copy .btn { margin-top: 16px; }
+.bulletin-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; }
+.bulletin-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; }
 .tag, .chapter-kicker { color: var(--clay); font-size: .77rem; font-weight: 780; }
 .chapter-kicker { display: block; margin-bottom: 7px; letter-spacing: .1em; }
-.hubfoot > h2 { margin-bottom: 9px; }
 @media (max-width: 520px) {
   .calendar { padding-inline: 10px; }
 }
